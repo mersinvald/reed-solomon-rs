@@ -12,6 +12,10 @@ pub struct Encoder {
 impl Encoder {
     /// Constructs a new `Encoder` and calculates generator polynomial of given `ecc_len`.
     ///
+    /// # Panics
+    ///
+    /// Panics if `ecc_len` is greater than 255.
+    ///
     /// # Example
     /// ```rust
     /// use reed_solomon::Encoder;
@@ -19,6 +23,7 @@ impl Encoder {
     /// let encoder = Encoder::new(8);
     /// ```
     pub fn new(ecc_len: usize) -> Self {
+        ::assert_ecc_len(ecc_len);
         Encoder { generator: generator_poly(ecc_len) }
     }
 
