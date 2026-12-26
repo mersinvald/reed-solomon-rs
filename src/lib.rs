@@ -169,6 +169,24 @@
 
 const POLYNOMIAL_MAX_LENGTH: usize = 256;
 
+/// Largest supported ECC length.
+///
+/// The syndrome and generator polynomials hold `ecc_len + 1` symbols, which
+/// must fit in GF(2^8)'s 256 elements, so `ecc_len` can be at most 255.
+/// Larger values are meaningless, and `usize::MAX` would wrap `ecc_len + 1`
+/// to 0, leading to out-of-bounds access (undefined behaviour with the
+/// `unsafe_indexing` feature in release builds).
+const MAX_ECC_LEN: usize = POLYNOMIAL_MAX_LENGTH - 1;
+
+fn assert_ecc_len(ecc_len: usize) {
+    assert!(
+        ecc_len <= MAX_ECC_LEN,
+        "ecc_len must be at most {}, got {}",
+        MAX_ECC_LEN,
+        ecc_len
+    );
+}
+
 #[macro_use]
 mod macros;
 mod gf;
