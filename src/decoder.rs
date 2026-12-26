@@ -22,6 +22,10 @@ pub struct Decoder {
 impl Decoder {
     /// Constructs a new `Decoder`.
     ///
+    /// # Panics
+    ///
+    /// Panics if `ecc_len` is greater than 255.
+    ///
     /// # Example
     /// ```rust
     /// use reed_solomon::Decoder;
@@ -29,6 +33,7 @@ impl Decoder {
     /// let decoder = Decoder::new(8);
     /// ```
     pub fn new(ecc_len: usize) -> Self {
+        ::assert_ecc_len(ecc_len);
         Decoder { ecc_len: ecc_len }
     }
 
